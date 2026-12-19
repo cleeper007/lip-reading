@@ -1,0 +1,68 @@
+from pathlib import Path
+import functools,json,subprocess,shutil,threading
+import numpy as np
+import cv2 as cv
+import onnxruntime as ort
+ort.disable_telemetry_events()
+
+ROOT=Path(__file__).resolve().parent
+SHARED=ROOT/'Shared'
+FF=shutil.which('ffmpeg') or '/opt/homebrew/bin/ffmpeg'
+lock=threading.Lock()
+@functools.cache
+def model():
+    options=ort.SessionOptions()
+    options.intra_op_num_threads=4
+    return ort.InferenceSession(str(ROOT/'lipread_ctc.int8.onnx'),options,providers=['CPUExecutionProvider']),json.loads((ROOT/'tokens.json').read_text())
+
+def clips():
+    if SHARED.is_symlink() or not SHARED.is_dir(): return []
+    return sorted(p.name for p in SHARED.iterdir() if p.is_file() and not p.is_symlink() and p.suffix.lower() in {'.mp4','.mov','.m4v','.webm'} and not p.name.startswith('.'))
+
+def analyze(path,start=0.,duration=10.):
+    if not (0<=start<=86400 and 1<=duration<=20): raise ValueError('Use a start time in seconds and a length of 1–20 seconds.')
+    with lock:
+        cmd=[FF,'-nostdin','-loglevel','error','-protocol_whitelist','file','-format_whitelist','mov,matroska,webm','-ss',str(start),'-i',str(path),'-an','-t',str(duration),'-vf','fps=25,scale=640:480:force_original_aspect_ratio=decrease,pad=640:480:(ow-iw)/2:(oh-ih)/2','-pix_fmt','bgr24','-f','rawvideo','pipe:1']
+        detector=cv.FaceDetectorYN.create(str(ROOT/'face.onnx'),'',(640,480),.78)
+        frames=[]; landmarks=[]
+        with subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as proc:
+            try:
+                for _ in range(round(duration*25)):
+                    data=proc.stdout.read(640*480*3)
+                    if len(data)!=640*480*3: break
+                    frame=np.frombuffer(data,np.uint8).reshape(480,640,3)
+                    frames.append(cv.cvtColor(frame,cv.COLOR_BGR2GRAY))
+                    faces=detector.detect(frame)[1]
+                    valid=[] if faces is None else [f for f in faces if f[2]>=65]
+                    if len(valid)>1: raise ValueError('Multiple faces detected. Crop to one consenting speaker.')
+                    if not valid: landmarks.append(None);continue
+                    f=valid[0]
+                    landmarks.append(np.array([f[4:6],f[6:8],f[8:10],(f[10:12]+f[12:14])/2]))
+            finally:
+                if proc.poll() is None: proc.kill()
+        n=len(frames)
+        if n<20: raise ValueError('No usable video at this time. Try a longer MP4 or MOV clip.')
+        good=[i for i,x in enumerate(landmarks) if x is not None]
+        if len(good)<.8*n or max(np.diff([-1,*good,n]))>10: raise ValueError('Face tracking lost. Use a brighter, closer view of one speaker.')
+        points=np.array([landmarks[i] for i in good]).reshape(len(good),8)
+        track=np.stack([np.interp(np.arange(n),good,c) for c in points.T],1).reshape(n,4,2)
+        target=np.array([[102,94],[156,94],[128,128],[129,158]],float)
+        crops=[]
+        for i,frame in enumerate(frames):
+            smooth=track[max(0,i-6):i+7].mean(0)
+            a=smooth-smooth.mean(0); b=target-target.mean(0)
+            s=(a*b).sum()/(a*a).sum()
+            r=(a[:,0]@b[:,1]-a[:,1]@b[:,0])/(a*a).sum()
+            M=np.array([[s,-r],[r,s]])
+            crops.append(cv.warpAffine(frame,np.c_[M,[44,44]-M@track[i,3]],(88,88)))
+        x=np.array(crops,dtype=np.float32)
+        change=np.abs(np.diff(x[:,28:60,16:72],axis=0)).mean((1,2))
+        motion=[round(float(change[j:j+5].mean()),2) for j in range(0,n-1,5)]
+        session,tokens=model()
+        pred=session.run(['log_probs'],{'video':((x/255-.421)/.165)[None,None]})[0].reshape(n,-1)
+        pieces=[]; prev=-1
+        for i,k in enumerate(pred.argmax(1)):
+            if k!=prev and k not in (0,len(tokens)-1):
+                pieces.append(dict(second=round(start+i/25,2),piece=tokens[int(k)].replace('▁',' ')))
+            prev=k
+        return dict(hypothesis=''.join(p['piece'] for p in pieces).strip() if np.mean(change)>1 else '',start=start,seconds=n/25,face_coverage=round(len(good)/n,3),motion_per_200ms=motion,emissions=pieces if np.mean(change)>1 else [],warning='Unverified visual guess. Motion includes lighting and camera changes. Emission times are approximate. No audio or truth assessment.')

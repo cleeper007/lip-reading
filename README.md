@@ -66,3 +66,11 @@ To reproduce after setup, run these optional commands from the repository. The b
 curl -fLsS https://huggingface.co/datasets/mattymchen/lrs3-test/resolve/main/data/train-00000-of-00002-6d235766a16b101a.parquet -o test.parquet
 .venv/bin/python benchmark.py test.parquet
 ```
+
+## Testing videos with face tracking
+
+Use `.venv/bin/python video_benchmark.py /path/to/clips scores.jsonl` with a new output filename. Pair each MP4, MOV, M4V or WebM file with a same-stem UTF-8 text file containing the reference on the first line. Use clips under 20 seconds. The runner passes the video through the same FFmpeg, face detection, alignment and speech pipeline as the studio. It ignores audio and uses the reference only for scoring. It reports rejected clips and empty readings as deletions of all reference words. Scoring uses uppercase whitespace-separated words, normalizes curly apostrophes and retains punctuation.
+
+The current tracker smooths the mouth position relative to the face across up to 13 frames and follows head translation each frame. The patch extends four more pixels toward the chin. When the first detector misses a frame, a half-resolution pass can recover large faces. `recovered_frames` counts those observations. Input still requires a single face, at least 80% tracking coverage and no more than nine consecutive missing observations. At 25 analysis frames per second the minimum available footage is now 12 frames. For such brief clips, check the estimate particularly carefully.
+
+See [the evaluation notes](VIDEO-RESULTS.md) and [per-clip scores](video-results.csv). Test media is excluded from this repository.

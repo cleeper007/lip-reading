@@ -1,0 +1,181 @@
+set,clip_id,reference_words,previous_errors,updated_errors,previous_status,updated_status,updated_face_coverage,sha256
+Talks A,Us70DN2XSfM_00001,10,5,5,decoded,decoded,1.0,916fb343ff4e14d0cc7362d6bf1a23a5c8442edd29f868bf844312c7ff996f0a
+Talks A,UtBsl3j0YRQ_00002,4,4,2,decoded,decoded,1.0,b9d81f2d53d0722af9f36f04f42b3e6caa71ff7b63839d97b5cbfa18efca3b3d
+Talks A,V1yW5IsnSjo_00001,17,4,4,decoded,decoded,1.0,492264ec316a5de56c4912da4606733aa267e97ccfad0cda97b668c1c8c32157
+Talks A,V4sSabKqyMU_00001,5,0,0,decoded,decoded,1.0,5e18b1c775b2267d3861c25bfc57af3ea497789eb627940b71f119c676b31ba6
+Talks A,VAJS5J21Rd0_00001,3,0,0,decoded,decoded,1.0,d9e57dcf882a4997a3d175b1c6b5027912078096158a3a7355137dee2a1e661b
+Talks A,VIgzTLDyObo_00001,4,4,1,tracking lost,decoded,1.0,cf0847e898269195e146ee51603781100364974998eec90ae5dbf505c6b2529e
+Talks A,VSLurJfOSiA_00001,11,0,0,decoded,decoded,1.0,39ec2396f2a4820d8b2f8650812bbb3eff3d35af4a92401b1b369e96790c8608
+Talks A,VsjTVGIw4z8_00003,5,0,0,decoded,decoded,1.0,dd29e5d781ec9a4603c0e9d5ada09aab77db2192df6f596f5deac7b202490745
+Talks A,VxESitIllxE_00001,8,0,0,decoded,decoded,1.0,697b26e9c25f6a38d2bf45133c767314022b4b03af98c68f0a3893a603727a3f
+Talks A,VzyjDRSAWzE_00001,4,1,2,decoded,decoded,1.0,a8e7237170ea1e288768b45529b3df1a1311e69093d820bc2103c690bb05ce0c
+Talks A,WFCvkkDSfIU_00002,8,0,0,decoded,decoded,1.0,ab62b620869291ba67314b9dbb96b0561fd80877ca77933d8380b7b8a2101c79
+Talks A,WT7VMrxTPPA_00001,4,0,0,decoded,decoded,1.0,59e1f00f0712e2b02fa8ad1725f0c32e64d35900f5e9aad3875fc628e13d0be9
+Talks A,WTFi99e4RXU_00001,9,6,6,decoded,decoded,1.0,ed9f0b51c3adddcb95ba938998632ab1cdb166f559f0bab80f5b37f86a629827
+Talks A,XBJQENjZJaA_00001,3,3,3,decoded,decoded,1.0,c30568bf971ba092e46f45376a1b799d3345c0ea1f1002c21f9a66201a99c2a2
+Talks A,XNbaR54Gpj4_00001,5,0,2,decoded,decoded,1.0,97f232717d426cd1e0ec559deb2bd8dc55a56a9cf27693dc6378a45e88e5d3cf
+Talks A,XYNUpQrZISc_00001,4,4,0,decoded,decoded,1.0,aae7cb28a14d42a1cbcd82db82417bffa5fea311721a2bb2f5dc90a3bf1a3d95
+Talks A,YD5PFdghryc_00001,16,5,5,decoded,decoded,1.0,93ae8e30c36963053d160c8ffcde1831142d3c29c6cc8e5ad3e1adb279145036
+Talks A,YyXRYgjQXX0_00001,9,1,1,decoded,decoded,1.0,c35669c46672a4c8e58248d54a89ff624bc9836d71dad439d2ff45cf495f6450
+Talks A,YzGjO5aHShQ_00002,16,0,0,decoded,decoded,1.0,ecbff869455ecd9bdf6a5df08e67c0b977ff43f3e55ef2b4e16857e340a885d4
+Talks A,ZJNESMhIxQ0_00001,26,1,1,decoded,decoded,1.0,0477816438feac6947e0108c51c52aec7dfa5c9938c2026a64fdb897f44ed07e
+Talks A,ZnCSUBmeRxw_00001,4,0,0,decoded,decoded,1.0,6e474bf72a81ec5cd4264eb166b551d0b6b311898377cd2826bb18a296505a63
+Talks A,aSavBsX60Ss_00001,3,0,0,decoded,decoded,1.0,8dce83b51a31c33d3933d78362742a60b75e994f52260385803802fd22b623dd
+Talks A,akiQuyhXR8o_00001,4,3,4,decoded,decoded,1.0,fe16f1b0010f313a0b0f545af7adeb2c7a99cf3ad1d534c591c22829b57daed3
+Talks A,aoGJP02CtPA_00002,12,5,5,decoded,decoded,1.0,0522d828f29a41abd9230b7cc56c5fc0e00f4e88c29cf79180be064c7abf5d7f
+Talks A,aupPrDnhrKA_00001,5,4,4,decoded,decoded,1.0,8f0fcf6a270b1a0700fd6b8665a94c3f7fcf67124a2f3dbc7c9506dea6b3017a
+Talks A,b6YTQJVzwlI_00001,4,2,3,decoded,decoded,1.0,0f22030fd7909cf68da65f2b8893c4c4fe4df04d21712b483050f684798cf607
+Talks A,bS6SiVz1R0o_00001,5,2,1,decoded,decoded,1.0,6a5809025b3bc69f80e1d2e7e2aa654468b8accd9010969c4890e7ca14b0ce34
+Talks A,c0KYU2j0TM4_00001,3,0,0,decoded,decoded,1.0,f9fc0d7bfd4d9cb43b6e7d4e2f088d565c252b0a9a83174b05511ca1daf66626
+Talks A,c64M1tZyWPM_00001,4,1,1,decoded,decoded,1.0,a3ce696679587c3ba00866ab9f1a86ca40737f64af2fbc30ef48a00aac1a5473
+Talks A,c9V6OKlY80k_00001,9,5,5,decoded,decoded,1.0,00eb777061a4b7320428526d63f3dcf04c302a59d6d62c1c004d5607aa6f5451
+Talks A,d3syTrElgcg_00001,8,2,2,decoded,decoded,1.0,933d4c135b9a2eef39bb2499b2a91d570e6c97ac2f2a33861480ae5d8de23f52
+Talks A,d6NKdnZvdoo_00002,4,1,1,decoded,decoded,1.0,0508cd8f7ee9625a6701ebdeb24ccba0b24c121adc72c2cce3fccf3e25cd787b
+Talks A,dYNc3P4jSt4_00001,13,0,0,decoded,decoded,1.0,0ae48dda300be088a63a92ac398e2c3b60ae22744546890eacc7e67ca31d92c0
+Talks A,eNAHVnkll5M_00001,5,2,1,decoded,decoded,1.0,6e6499e87d7d688abb4e27e259a8ce8ff197557906669a64588cb912c6f1ba0a
+Talks A,eVFYhbHpfqU_00001,5,3,3,decoded,decoded,1.0,65a883a59d90613ed860f72051ea4f4cc45a1161de3adadaee43ea65d85a5cf1
+Talks A,eZj5n8ScTkI_00001,8,2,1,decoded,decoded,1.0,e8f01397cce72cdf2f40f880e4a0080feb2092cfd81e3568d00b057d105a6193
+Talks A,eqsXcSaefKI_00001,6,4,4,decoded,decoded,1.0,ddc1c202a4fbcc70ef8df6f4025f27671f1fe92430c8b6a2334530e905be2b47
+Talks A,fC9da6eqaqg_00001,5,1,3,decoded,decoded,1.0,79c5690c35bcfc60f63661cba08225c785378873ff91f7bf9b2d55bc040c83b1
+Talks A,fIICVeGW4RY_00001,9,5,4,decoded,decoded,1.0,553204ee60d6f546c44c22df04e4d3f76d14489701a3b3fadd24cb4a4339f606
+Talks A,fTSXvLzNd0o_00002,9,9,2,tracking lost,decoded,1.0,2d75bf8717e4386a7c151a6b8a295809912d13e697354a320879077c0ff46b3b
+Talks A,fZ8eyWBQmfU_00001,10,11,10,decoded,decoded,1.0,c1e03a744050bcef708e7c01e78d0e1429e98c0abedcbce6c4855bee7de7738a
+Talks A,gVfgkFaswn4_00001,10,0,0,decoded,decoded,1.0,9cbdac8ad94fca5a4eb7a20b5da60412e3215cea3b24791add00aa39cc01a56a
+Talks A,hQigUH0vZSE_00001,14,2,3,decoded,decoded,1.0,9b80b458ffec9f3aea170f0e6f6652d75e35e641db5b4e1cb25e4e327e4842ba
+Talks A,hxsnKwmW0dk_00002,9,1,1,decoded,decoded,1.0,75074736cd733395b0b1d53a389419d4a770f8792b7ea46af754df7046f1f479
+Talks A,iPE2SiCCo0w_00001,7,1,1,decoded,decoded,1.0,e06ce4cf20a0b25fd2cf96fb1e34046d297f548adb4bbb274aead1a8820f478a
+Talks A,iqEHuBST2qQ_00001,11,1,1,decoded,decoded,1.0,884efa57f10e15980f9f84c0302f90c4fce76f0121a917da909f1b967d7d8958
+Talks A,jPf0LjZAS14_00001,10,2,2,decoded,decoded,1.0,d15b5a4a833e2e328f5c09acdf31bb279f68200050bd62042c632f3577b22a63
+Talks A,jbHpF7EySck_00001,7,0,0,decoded,decoded,1.0,8b10653e0869c1cf56b3b0c25bfe748e5b6b333bda920538903118122d3c878c
+Talks A,jcSSY9rDN2g_00001,6,0,0,decoded,decoded,1.0,9faa7c780fbb511442db057c0c566cb473c9727e9a657e879da9456bdd62d18e
+Talks A,jggHw5PdQV0_00001,7,3,1,decoded,decoded,1.0,85bff83fd5492436d46b385cd4050c6c901006c336070816b60718636bd78aaf
+Talks A,jiUKpX09zo4_00001,5,0,0,decoded,decoded,1.0,f83c36bee24c831291e5fd3bfd9f3a7d35655df011215866401414ad945f3846
+Talks A,jtVIDBs60S8_00001,3,1,1,decoded,decoded,1.0,9368b6a3c7e934c67c35b8a2e817347db99aec622881288837c35e01dfef884d
+Talks A,k2hQL9Zrokk_00001,3,2,1,decoded,decoded,1.0,f5e9bd62f586874aaaf8eddb6b613997960d9a40451e399477614a2469e1140e
+Talks A,kwYxHPXIaao_00001,3,0,0,decoded,decoded,1.0,6c9d0aca991f78be317842fa3421f457af8f0e0c1cace2ccda2e82b0059d8953
+Talks A,l5vZHuAtDZA_00001,10,7,6,decoded,decoded,1.0,fa64df518671c730c1fb382cf7a33bd4dcc01b72ebd0a172102ef6df411aabde
+Talks A,lmyZMtPVodo_00001,13,4,1,decoded,decoded,1.0,b7c65a56ef7bc78de4ba0eef5d8252d78c3e0b3315cdf7ebe664dbbf3b71a2e7
+Talks A,m6X1i8khmt8_00001,5,0,0,decoded,decoded,1.0,3a55a8afac528b681275dc15c14e0620e482880d9002b56132417b8e9145c0e2
+Talks A,mSHBma0Ithk_00001,5,4,4,decoded,decoded,1.0,f8a7f243be029b9c8baeb1f0157006caf45d73a401592afd492c8faa55593079
+Talks A,mjDjbJJlqZ0_00001,17,7,7,decoded,decoded,1.0,8ecf18b36b758762356e9aca14d2a1c174bbb40f63bf29e653ec6a04157f48ce
+Talks A,nASJ0510Pxs_00002,15,7,7,decoded,decoded,1.0,56d8c69301c864c56f96fb455360262c8a520c0d081041143bd2316875f0c749
+Talks A,nCg2NcGYu34_00001,12,4,3,decoded,decoded,1.0,6c08b26bcbb5778526be50d0e2519fe0d46f4cc6ef7c1e2e121b0ab6a919ce77
+Talks A,nG3vB2CuSjM_00001,3,3,3,too short,decoded,1.0,5374811da2317eccae40a95b86c620058591d402d50298ae85378ab4084f491a
+Talks A,ni4FV5zL6lM_00001,5,1,1,decoded,decoded,1.0,f36cb56b6a5f13d88c5463ad5e9ba67bce5b2ff2fbdd9beffe11dea9f66c3f52
+Talks A,npNYP2vzaPo_00001,12,3,2,decoded,decoded,1.0,fe8d3cfd43fe1ed8eb0c4453d56dac7c395072409d19111891cdf213887625f6
+Talks A,o1Z4F4e2Bw4_00001,6,1,1,decoded,decoded,1.0,a18da67eba853aded7b857bf5023b17f15dc8610a944ac160774628620d5777a
+Talks A,oDNgnrtSD8w_00001,3,3,3,decoded,decoded,1.0,6de5a2fc36e38aa4146b1b9d8f7fb578d99befca14a29d196e79005c8bcf309d
+Talks A,oYp5XuGYqqY_00002,3,3,0,too short,decoded,1.0,aabd840d74931bbcd2a717047c57f53e9e29e01972c0d12c3ea0513437f5bac9
+Talks A,ooAIIeo4AJQ_00001,3,4,4,decoded,decoded,1.0,aa18e13dfa6aa0c40f3127c0d40aedede93bcf730c444b48cf2ebb143ca5ad4e
+Talks A,os69gEFXUW4_00001,6,0,0,decoded,decoded,1.0,a75da4f3a5ba83c2e5083109a5e28664a978b3a868b75df590ad78bb944db1e4
+Talks A,pFDoCLf96Kg_00001,16,3,5,decoded,decoded,1.0,a80c9b9b00f3aef25e3f0cc1b097c6894cb58a192cdbd3e4b92288590525029b
+Talks A,pnv5iKB2hl4_00001,3,0,0,decoded,decoded,1.0,86cae0d4ef2af2240cc204823712cae38fdd33e5a6a88482f884302302766fe7
+Talks A,psN1DORYYV0_00002,11,1,1,decoded,decoded,1.0,c1f4b80017674f4d13f82c0a343ec966cf1d7dcc121c728c9cf150dfff6ebdd3
+Talks A,q2gO4DKVpa8_00001,7,1,0,decoded,decoded,1.0,672741133e97245c576e164b7dbeb1d8d1a868b978ea4623851223437ca4da06
+Talks A,qYUmI5kGsYk_00001,15,2,2,decoded,decoded,1.0,3f292c7e82d234a6af9dcbcceb1218104a67bf6e8ef1a5a84968dc76289f8451
+Talks A,qafSjNLjedo_00001,10,0,0,decoded,decoded,1.0,775fdbf606f038317464c76554abf54c267f1214535a8cb94bef12bd997c581b
+Talks A,qlty0OPcU6k_00001,4,3,2,decoded,decoded,1.0,ad98840c5bd205739fb3f33e720adcd37f1be9f2a2ab6f1846a1be67e47463a3
+Talks A,qsJYrwzfd6w_00004,21,0,0,decoded,decoded,1.0,d2d76d2abeec75ac2167d175d0ca17deb7413cdea7e41cce8258d021a9d2661b
+Talks A,rBKV4rOgSJU_00008,11,8,8,decoded,decoded,1.0,37a3ca729c9d7378e79b874ce9c140c2c0f4b2c695970dc1d9be547c9fd29b2a
+Talks A,rFpDK2KhAgw_00001,4,1,1,decoded,decoded,1.0,ae4efe5c937f318c4c2d8c099f5c3f4c0f689fd45bc8eb66e5be7e63a6002524
+Talks A,rGfhahVBIQw_00001,5,3,3,decoded,decoded,1.0,29988bb09978328983896f88fb709c2d9f39c7902c7919182870c9b23406162a
+Talks B,FcmSmAwPkxg_00008,12,4,5,decoded,decoded,1.0,5ac166c84eca4952deeafddb758301d2fe22d3a059fd41b5d9a9305bf6d8d11f
+Talks B,Fivy99RtMfM_00002,3,2,2,decoded,decoded,1.0,a7ee22781cf7ad0e33f82c0c6a9d2db129f30b0b3470ffae1339d93a4e8d4972
+Talks B,FmpIMt95ndU_00001,5,5,5,decoded,decoded,1.0,6dc67c227c80f26fced0c3d2193e46c78dc5784acfe2446b82d520b368c4e0c1
+Talks B,FxtSMZKMdes_00002,6,3,0,decoded,decoded,1.0,e4371994189381ef8e92907de971801e5db7bf22781a429a5245584f706c8e4a
+Talks B,GAMR5RDSLJo_00005,3,0,0,decoded,decoded,1.0,422ff74ec6c98a2e8446950385e02321f24a6689ece42051a33bf349b9cf3cde
+Talks B,GGScU5ESei4_00001,9,0,0,decoded,decoded,1.0,da5b503b5f2a82dc68147819c55ad62dbfa0633c5482a99c4b91483a54595e2a
+Talks B,GIbz9ms9Z9k_00001,15,10,6,decoded,decoded,1.0,9dc0e49c3c771ac2f86c70b80fb62aaad5893454add37891097e38464d8f7f25
+Talks B,Gmai4zkKNcM_00001,13,1,1,decoded,decoded,1.0,ce7cfd301eb2a06375b0731d589347fd357ae537742d5b50808acec97814d248
+Talks B,GqnJFm1CS3c_00002,15,7,6,decoded,decoded,1.0,e8f77786fb816a345495d0152b2ad11ee537e19c4a991010f191a9f2fabee80c
+Talks B,H14bBuluwB8_00001,11,1,1,decoded,decoded,1.0,85aa16b9781a01dd579c069b91714890f875cc1daf7d221e32eeb674488f99e1
+Talks B,H9ZOpQzjukY_00001,15,0,0,decoded,decoded,1.0,4851176eec41a199bb583fdfbe79724ab97ce0e4d7b83683bb2d224570af4008
+Talks B,HD4bpztESWw_00001,4,4,3,decoded,decoded,1.0,9a9e2b63b1307d94a0bbfaa7e9dc3ab90bfc995a93748310029606b837ef4dd3
+Talks B,HI7zfpitZpo_00002,7,4,4,decoded,decoded,1.0,91c86d7177f16ba744099277cfd817ce9074d48c2f91cdf3bf63b7c9fcfdf399
+Talks B,HSercnrqeN4_00001,8,4,4,decoded,decoded,1.0,b14912aee15ecf659834c3d8c656b0277813d6004f5e124c1ba5cefdb3a2ef61
+Talks B,HUM2rCIUdeI_00001,4,1,1,decoded,decoded,1.0,c1bb630e62619bed33b4375d179f590a14fb5cdd11bdc3c9e2f31d95f8cb0058
+Talks B,HdwOlk6HIVc_00001,4,3,3,decoded,decoded,1.0,8117b645decc9a790a190a9af5f38253545c44ccbd651a87c694b8426e4623f1
+Talks B,HiwJ0hNl1Fw_00002,9,2,3,decoded,decoded,1.0,c071c5aada75821d20ae3e607c6cb9bc6e0051beab37c31f6796dc3d9642bd69
+Talks B,HqekWfSJCSA_00002,5,0,0,decoded,decoded,1.0,2023e6d53fa90405d1eb1d290e248293570c51cdac41df6922bda07a42a9851e
+Talks B,Ht2fzax9wV0_00001,10,5,4,decoded,decoded,1.0,cc7fb3e96490f9ede83ae767f368b892748d11a3f7a0348e9c4f16a362bdd654
+Talks B,IPBCxlxSSVk_00001,5,0,0,decoded,decoded,1.0,f1b3f758630a4ab2a7deea7539aa738f16ee2ce8cd6ebc34ff7ae38c56e1486e
+Talks B,IWdzrZdRa38_00001,6,2,2,decoded,decoded,1.0,50e2538652d61974f05254cc02006998bfef3814497640cdbec168cea424b912
+Talks B,IjbTiRbeNpM_00001,9,3,4,decoded,decoded,1.0,2e79d44cb417a9aa928ed808648aaa6a9b856e40b95621caa1b9d40c67d58545
+Talks B,JFQLvbVJVMg_00001,5,0,0,decoded,decoded,1.0,a6d0be292733a13789f4718712f3ae611657716deb626218bd6e1599e9fd96d6
+Talks B,JHk9YVjhk7c_00001,7,7,6,tracking lost,decoded,1.0,4fcd6ffacf17eb32464d149814ea75d1542ec77386d42200ebb0b0623d5b90b7
+Talks B,JISHzvXk5bk_00001,3,0,0,decoded,decoded,1.0,a3e93dbfd176dd8e4f7373abe0d6754db5655d540f52712420eaf03992f83f3e
+Talks B,JTN9Nx8VYtk_00002,5,3,2,decoded,decoded,1.0,33011eae45717b0c70ea22d252cd49240241f1291d71e08d9cdcefee9ae393d2
+Talks B,JcJ3MfJNm6g_00001,4,1,0,decoded,decoded,1.0,6c895c17fa847db5a5eac02f3d04dc8fb5a5a4e984c622a0e068aab2aecc5e58
+Talks B,KNSRifMSSvM_00001,6,0,0,decoded,decoded,1.0,32801c7fc7c7652313263776deb2efebf9c8e89c351c748d8a4748483d8cee9b
+Talks B,KuWXfjyGhk0_00001,11,3,3,decoded,decoded,1.0,0bdc9e0cc15c6ec85e8e117a99784f13bda708c52b4560f975c99ac0277c00e4
+Talks B,KvvjDOtS2sw_00005,4,3,3,decoded,decoded,1.0,9813844ce141f84e004dcd1785c3e30d9f83013446bbfc39edb6ce54f486974d
+Talks B,KxLMjn4WPBY_00001,10,1,0,decoded,decoded,1.0,f6512001348dd870f5056de71fcc4f5dbf1947a9f3cfc362e8698bb200c50d51
+Talks B,LHHlPnfOtRo_00001,3,1,0,decoded,decoded,1.0,d4b032be1a265223b5005bee7ab35f17be177c401f170210e263b473c4c2051e
+Talks B,LIckScLypGA_00001,4,3,3,decoded,decoded,1.0,068dcc103dfe474750e3d3b2a08e44c7dfe4aa0e9508e1a8adf946da50aa0a08
+Talks B,LIy2oVJtJsA_00002,3,0,0,decoded,decoded,1.0,96ac5e7cba07dcb1e45251d23334909da6a9c547e68a6a3c5f1d44e5a10c3685
+Talks B,LYCKzpXEW6E_00001,7,2,0,decoded,decoded,1.0,94895e040f7de64807efe15990f90878d5af49fb1892004681700dd16233b26a
+Talks B,Li4S1yyrsTI_00001,5,0,0,decoded,decoded,1.0,463638876ad9a4db796fbcef47c863efeba47b82d47c3935cff911e4a581c56d
+Talks B,LiUClSItcy0_00001,7,2,2,decoded,decoded,1.0,e2188aa661a557481e619d704966a9992b82393a017583cdd3004a82e43d4fcd
+Talks B,LjAsM1vAhW0_00001,5,5,5,multiple faces,multiple faces,,73cefb297864c92a950f393ff45accbf9cf2cf371457a89346117e1850f383f6
+Talks B,LpROaNue9GM_00001,18,13,10,decoded,decoded,1.0,67ed4133fb48956cf10e56a0e8e91713063c5f2de5b25ef20b22e969462b7726
+Talks B,M5PiTCwoQRo_00001,4,4,4,decoded,decoded,1.0,e5dc00709fa5d20a2057b8e194c3e49c3779fd3c81c9e30cfdeb4288f8db9974
+Talks B,M7KSnq0xkWY_00001,6,4,3,decoded,decoded,1.0,21efd736905df26b25b28f1b0d38d300c5cc241130d035ed33247ab5dc2feb2c
+Talks B,MIAS1xQc7x8_00002,5,2,2,decoded,decoded,1.0,1f16fb84b038ab0bdf976f322e58c8c6b97fe8eda89f1fb612ad77b5bb7d5972
+Talks B,MNuOmTQdFjA_00001,7,0,0,decoded,decoded,1.0,f0b0687e0da839d143484ca1fc1f7ab20df0582eb4827de297c556fa6ccd092a
+Talks B,MsLuQM5V3FA_00001,7,1,1,decoded,decoded,1.0,8de3ea4cdd4efef839deabb16399cb284abce994d3eb735ce452447e701bd938
+Talks B,Mt0PiXLvYlU_00003,9,6,6,decoded,decoded,1.0,68b46efa0bf1e8e05d660cdbc0121e2953be0482d09e58a3cd1b6b94f2d61ab8
+Talks B,NA7krbsdXFA_00002,4,1,0,decoded,decoded,1.0,611d6a8b65d823593f742c34d7dd509453eb6e5cdbfacd9e8f41b6bf18b9957b
+Talks B,rSSanSYZDT4_00001,17,17,9,tracking lost,decoded,0.859,04c1202018acf398551196822a9bb3f4d67f93473f8f4741ce75db8f642cfa23
+Talks B,rZCxdbqMc2Q_00001,4,0,0,decoded,decoded,1.0,e229c1bda9a301931886000aa46fac228e937ce4d9611c9b2f3790bf7419b5c1
+Talks B,rftagV38YKY_00001,6,0,0,decoded,decoded,1.0,edece2479b291f01c69ae4ced79020c3c501f340836f954bee9b48af79884e46
+Talks B,s0YjL9rZyR0_00003,8,6,6,decoded,decoded,1.0,169a83cf467f37c46fb9d8710cd9ebca4caaf884e2816b74b05a03f6287015ef
+Talks B,s4smjT1qwZU_00002,3,2,0,decoded,decoded,1.0,71435beb25a9947585d5c98231ed23adb1c0ab00b8431365a081ed8dc1636cea
+Talks B,stngBN4hp14_00001,22,0,2,decoded,decoded,1.0,93a7e9da50aaf87ede77ddce5af087b74be47123e1418e3a542d403941d7d9e9
+Talks B,t7Xr3AsBEK4_00001,21,3,2,decoded,decoded,1.0,b1ec16145f8606d00a8caa5e8a6ba1e12292ef0ab2f8a9cab1b4bf77db0adf2f
+Talks B,ta2Wvy9FSgA_00001,3,3,3,too short,blank,1.0,d02d6073cf9ea446c6c445c9a3a6a442a5a083871578c1a990f0bb22feea6353
+Talks B,tiSiSM3pk5M_00002,11,4,4,decoded,decoded,1.0,3ac40df62a5fd445c2568aade654d0c9275280b517fad3fc43b7e51696cc9e70
+Talks B,tzJYY2p0QIc_00001,10,2,4,decoded,decoded,1.0,ae3d56a4121398bb50ced7b0a034e3c907850d0f87f2b7c22dc9b4db56d312ee
+Talks B,u4L130DkdOw_00001,5,0,0,decoded,decoded,1.0,7ae29a321adb43ac8c402359271dfa9054569dd3cb03f136ede1a03a1f5b5af0
+Talks B,uJr4wGcLNsA_00001,6,0,0,decoded,decoded,1.0,5e7d6a3eca5d6730e91031f46119b35d46b7d4654e1ed38468bf82dafd2fe9e2
+Talks B,uL5XUwfkxZw_00002,5,5,5,decoded,decoded,1.0,33ccea1471192c2cc231b1ecae1ac5ad40accb95466147bb1c572b8594ef7128
+Talks B,uqS6T6TAu74_00001,19,4,3,decoded,decoded,1.0,de0f1fe20f1ce014b59fcc240002937b136a72b856811e15702b2198a16d78cf
+GRID,s3-bgat9a,6,1,1,decoded,decoded,1.0,2a45bd1d762f9d391a1da8d50eb6c68d65b3a1bca2c73c0d599839642a63e011
+GRID,s3-bgba8n,6,3,3,decoded,decoded,1.0,c843d69211b48b8de32c2fc3bf0ab7d615b97959b27970f992ffd9e73f3d0522
+GRID,s3-bgba9s,6,2,1,decoded,decoded,1.0,5e5de7dd35c19306cd17e17a390f43ee587c7d5f2797bfd654dd130a7fa5c48b
+GRID,s3-bgbb1a,6,2,2,decoded,decoded,1.0,dde5070a498b6beab274b06380b5ea928628686ab1edf88706cd5e726e18e032
+GRID,s3-bgbbzp,6,1,1,decoded,decoded,1.0,f9617b2232c63659c09d98ecdc989b872c02ef29279d8c6ece1cfcf76f683963
+GRID,s3-lgbmzn,6,1,1,decoded,decoded,1.0,633dd35b245096c4b28a4ffd618fac17a536a84c5f03c9896e4f60a9957bf1a2
+GRID,s3-lgbs4n,6,3,2,decoded,decoded,1.0,297a1b08cdaddc8e554b2869462aea3600c75520e908363d37d0637da37d42c6
+GRID,s3-lgbs5s,6,3,2,decoded,decoded,1.0,c25f83ab65a483825ddad4a88bd824a9b12961054700bd3a05d7baa90f92089a
+GRID,s3-lgbs6p,6,2,1,decoded,decoded,1.0,13f15775430b1a9b1c66c9e1a0f58fbbb95c38f499f1b7b29ef94ad69a57a565
+GRID,s3-lgbs7a,6,1,1,decoded,decoded,1.0,65ecf068ebc85cfac126a37d54c1df10eb3295257f4a14e0460b0fa82e6275f5
+GRID,s3-pgbk7a,6,3,3,decoded,decoded,1.0,70bbcb81c9c1d95c279f6262acf0bef993a335f8416dbdbcf1c7114f356a00f9
+GRID,s3-pgbq8n,6,3,3,decoded,decoded,1.0,b0ee394508d35e463e34ffb8501df8c5b5ed1abb8874105e72598ab8a0bab56e
+GRID,s3-pgbq9s,6,2,4,decoded,decoded,1.0,38436cebe69203302c7f133c8e91614b468639343ae4610af19c1863eed9733b
+GRID,s3-pgbr1a,6,3,3,decoded,decoded,1.0,e4df35a3b3aceb40c854e3d117d7e7e588b8f8d3713539dd752aa98ea672aaec
+GRID,s3-pgbrzp,6,2,1,decoded,decoded,1.0,881c7565d2386ab2ffde1d14320d8fcc697972d5b540d7aa0766ca469c398f9c
+GRID,s3-sgbc7a,6,3,0,decoded,decoded,1.0,ba84c7adc5c51754c36bbe2cbaee1a8738d654a2830dac18112fd37cf0d8d59f
+GRID,s3-sgbi8n,6,4,2,decoded,decoded,1.0,40c09c5d4c408efa5bbe1cad78c66861d91deb24091e0431fb31f9e37e99c25d
+GRID,s3-sgbi9s,6,4,4,decoded,decoded,1.0,f7da714a2127e13d6686c13fe6fb26c1f4a3ab7f8795f03c1d08bd3abcfdc1de
+GRID,s3-sgbj1a,6,2,1,decoded,decoded,1.0,fc19f68045dc9334c7a2a90947b4d12d32ff4a604b0c3533395e4274470a2fe4
+GRID,s3-sgbjzp,6,1,1,decoded,decoded,1.0,07e4b8066dfac74b009b72ca63dabb3692f9ce059a8ee2c1ba98d57f65e0c120
+GRID,s4-bgim8s,6,5,5,decoded,decoded,1.0,a03471314fbd55aefc1e6c4edd3e85bb713ded6064f56dff681d1cf2ef8c63c5
+GRID,s4-bgim9p,6,5,4,decoded,decoded,1.0,b1c41e99099dd1e7796f05b67a41aa7717d6b14fb249710fab880c3f463c473e
+GRID,s4-bginza,6,3,3,decoded,decoded,1.0,342bf1de23362fc0873fd28800c712c9e6ea8b98eaf0f30db348a6a1c8114ae4
+GRID,s4-bgit1n,6,3,3,decoded,decoded,1.0,74365aa5550ea1fa3151f0078a03b812368212013ddceb8cfbb987d3ab8e526f
+GRID,s4-bgit2s,6,5,6,decoded,decoded,1.0,36418ced66a5bb2afb346704020b69c0d31b54ae9a7b7a6eaf3410d15b4c551d
+GRID,s4-lgwf9n,6,5,3,decoded,decoded,1.0,a48e35a545ad2b3afa097a5b5ca38df6c8cab09be83cee432ec2eb1b42dc5563
+GRID,s4-lgwg1p,6,5,4,decoded,decoded,1.0,2e8712ae1184411080796b26b0d9ca3cff33b61cedf80016aaf6521bef2d2ae9
+GRID,s4-lgwg2a,6,4,5,decoded,decoded,1.0,43a5ce102b2d6183537b98ddc3357d88ce5638cbe219871f114877ecdbb520aa
+GRID,s4-lgwgzs,6,4,4,decoded,decoded,1.0,1d105340d7d149c2404bf949614eccae434722d10f581a75b6469abb189440d2
+GRID,s4-lgwm3n,6,2,4,decoded,decoded,1.0,fa6411195050ad255be6f1f0cf2f618914345a52914d0da1f03b87b7633e473a
+GRID,s4-pgix5p,6,3,4,decoded,decoded,1.0,f292779ee8fd8d8ae46b13e8947aeffbbb0a9c89f2a6ebf93581ec603556c275
+GRID,s4-pgix6a,6,5,5,decoded,decoded,1.0,20bd038110b3c6df25b1d298862859337cb6cd455b1aef7d802d5a42ce3fcdf8
+GRID,s4-pgwe3n,6,4,3,decoded,decoded,1.0,912b696460ba03485d0321b12c7513d727776e5357afe64dbe03bca6500271e0
+GRID,s4-pgwe4s,6,4,5,decoded,decoded,1.0,1d5b46fa2af2a34b4fd87e9beae036d6b68713c8577416cfbf5e3a6c51423e87
+GRID,s4-pgwe5p,6,5,3,decoded,decoded,1.0,2cd1add577e7753f870503df56e65bd9ef8d488141528cfd1200eeb634bdbc11
+GRID,s4-sgio6a,6,5,6,decoded,decoded,1.0,bf32c523eab3b35d35706fc079066d12a5180a14e867f0728bca2fa90754933c
+GRID,s4-sgiu7n,6,4,4,decoded,decoded,1.0,1462584bf8ea007941458b6ad6563e3b6e7c8917ebe09c56f478e83dbac609bc
+GRID,s4-sgiu8s,6,6,6,decoded,decoded,1.0,7a3df8409a56d7ad953f6c304a25d89587f4fd6ec318167d671a4eb4ed044dcc
+GRID,s4-sgiu9p,6,5,5,decoded,decoded,1.0,13fbb2c02f8e4a76b92b673211dcc9f9b477544f7f0e67f1625f4c5bc71d95e5
+GRID,s4-sgivza,6,6,4,decoded,decoded,1.0,ac80ce82db4845ab985d66b1eda5cf5909d2ae560c136d3647918e9427ec21b1

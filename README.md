@@ -15,9 +15,15 @@ bash setup.sh
 
 Open **LipScope.app** in Finder. Keep it in this folder with its models and Python environment. It starts a private browser interface on this Mac. If the browser does not open, run **Launch LipScope.command** and open the printed local address. **Quit studio** shuts down that session.
 
-Choose or drop a video of one consenting speaker, set the start and length, then click **Analyze segment**. Try a well-lit, close frontal view at 25 fps or higher. The studio accepts MP4, MOV, M4V and WebM up to 300 MB. Browser preview support varies by codec. Use 1–20 second segments and adjust the start time for longer recordings. Click a motion bar to jump to that moment. Save JSON to keep an estimate.
+Choose or drop a video of one consenting speaker, set the start and length, then click **Analyze segment**. Try a well-lit, close frontal view at 25 fps or higher. The studio accepts MP4, MOV, M4V and WebM up to 300 MB. Browser preview support varies by codec. Use 1–20 second segments and adjust the start time for longer recordings. After analysis, playback starts automatically. Click a motion bar or a highlighted transcript piece to seek, use the arrow buttons to step through the 25 fps analysis, or play at half or quarter speed. The overlay switch hides the tracking geometry.
 
-The model guesses English from visible movement alone. It may invent entire phrases or miss speech. Face coverage measures tracking, not accuracy. Bars show mean absolute grayscale change near the mouth every 200 ms. Head motion, camera movement and lighting can all affect them. Token times show model emissions, not exact word boundaries. This does not measure deception, intent or emotion.
+- Cyan markers show detected eye positions, nose and mouth corners. The lines connect those five points. Interpolated frames have no face overlay.
+- The grayscale tile shows the aligned 88 × 88 image sent to the model. The colored tile highlights differences from the previous frame. The orange box marks the region used for motion measurements.
+- The motion plot shows changes per frame. Orange ticks and word highlighting show when the model emitted text. These timings can lag behind visible speech.
+- **Export replay** records the dashboard in real time at normal speed. Keep the tab visible. The output is silent MP4 or WebM depending on browser support. The replay includes the face and estimated words, so get permission before sharing.
+- **JSON** saves a compact report without frames. The MCP tools still return only text and numbers.
+
+The model guesses English from visible movement alone. It may invent entire phrases or miss speech. Face coverage measures tracking, not accuracy. The JSON report averages the mouth-region pixel changes over 200 ms intervals. Head motion, camera movement and lighting can all affect them. Token times show model emissions, not exact word boundaries. This does not measure deception, intent or emotion.
 
 ## Connect an assistant
 

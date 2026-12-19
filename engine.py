@@ -1,5 +1,5 @@
 from pathlib import Path
-import functools,json,subprocess,shutil,threading
+import base64,functools,json,subprocess,shutil,threading
 import numpy as np
 import cv2 as cv
 import onnxruntime as ort
@@ -19,12 +19,12 @@ def clips():
     if SHARED.is_symlink() or not SHARED.is_dir(): return []
     return sorted(p.name for p in SHARED.iterdir() if p.is_file() and not p.is_symlink() and p.suffix.lower() in {'.mp4','.mov','.m4v','.webm'} and not p.name.startswith('.'))
 
-def analyze(path,start=0.,duration=10.):
+def analyze(path,start=0.,duration=10.,*,diagnostics=False):
     if not (0<=start<=86400 and 1<=duration<=20): raise ValueError('Use a start time in seconds and a length of 1–20 seconds.')
     with lock:
         cmd=[FF,'-nostdin','-loglevel','error','-protocol_whitelist','file','-format_whitelist','mov,matroska,webm','-ss',str(start),'-i',str(path),'-an','-t',str(duration),'-vf','fps=25,scale=640:480:force_original_aspect_ratio=decrease,pad=640:480:(ow-iw)/2:(oh-ih)/2','-pix_fmt','bgr24','-f','rawvideo','pipe:1']
         detector=cv.FaceDetectorYN.create(str(ROOT/'face.onnx'),'',(640,480),.78)
-        frames=[]; landmarks=[]
+        frames=[]; landmarks=[]; detections=[]
         with subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as proc:
             try:
                 for _ in range(round(duration*25)):
@@ -35,6 +35,8 @@ def analyze(path,start=0.,duration=10.):
                     faces=detector.detect(frame)[1]
                     valid=[] if faces is None else [f for f in faces if f[2]>=65]
                     if len(valid)>1: raise ValueError('Multiple faces detected. Crop to one consenting speaker.')
+                    if diagnostics:
+                        detections.append([round(float(v),2) for v in valid[0][:14]] if valid else None)
                     if not valid: landmarks.append(None);continue
                     f=valid[0]
                     landmarks.append(np.array([f[4:6],f[6:8],f[8:10],(f[10:12]+f[12:14])/2]))
@@ -65,4 +67,17 @@ def analyze(path,start=0.,duration=10.):
             if k!=prev and k not in (0,len(tokens)-1):
                 pieces.append(dict(second=round(start+i/25,2),piece=tokens[int(k)].replace('▁',' ')))
             prev=k
-        return dict(hypothesis=''.join(p['piece'] for p in pieces).strip() if np.mean(change)>1 else '',start=start,seconds=n/25,face_coverage=round(len(good)/n,3),motion_per_200ms=motion,emissions=pieces if np.mean(change)>1 else [],warning='Unverified visual guess. Motion includes lighting and camera changes. Emission times are approximate. No audio or truth assessment.')
+        result=dict(hypothesis=''.join(p['piece'] for p in pieces).strip() if np.mean(change)>1 else '',start=start,seconds=n/25,face_coverage=round(len(good)/n,3),motion_per_200ms=motion,emissions=pieces if np.mean(change)>1 else [],warning='Unverified visual guess. Motion includes lighting and camera changes. Emission times are approximate. No audio or truth assessment.')
+
+        if diagnostics:
+            # Tile the exact aligned inputs for playback without sending the full source back.
+            sheet=np.zeros(((n+19)//20*88,20*88),dtype=np.uint8)
+            for i,crop in enumerate(crops):
+                row,col=divmod(i,20)
+                sheet[row*88:(row+1)*88,col*88:(col+1)*88]=crop
+            ok,encoded=cv.imencode('.png',sheet)
+            if not ok: raise ValueError('Could not prepare the mouth preview.')
+            result['display']=dict(fps=25,detections=detections,columns=20,
+                sheet=base64.b64encode(encoded).decode('ascii'),
+                change=[0]+np.round(change,3).tolist())
+        return result

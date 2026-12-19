@@ -11,7 +11,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',kind)
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Frame-Options','DENY')
-        self.send_header('Content-Security-Policy',"default-src 'self'; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'")
+        self.send_header('Content-Security-Policy',"default-src 'self'; media-src blob:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'")
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not chunk: raise ValueError('Incomplete upload.')
                     f.write(chunk);length-=len(chunk)
                 f.flush()
-                result=analyze(f.name,float(query['start'][0]),float(query['duration'][0]))
+                result=analyze(f.name,float(query['start'][0]),float(query['duration'][0]),diagnostics=True)
             self.reply(json.dumps(result).encode())
         except Exception as e:
             self.reply(json.dumps(dict(error=str(e) if isinstance(e,ValueError) else 'Could not process this clip. Check the file and model installation.')).encode(),status=400)

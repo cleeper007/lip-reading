@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.DS_Store
+*.onnx
+*.part
+tokens.json
+Shared/
+*.mp4
+*.mov
+*.m4v
+*.webm
+mcp.json
+codex.toml
+LipScope.app/Contents/MacOS/

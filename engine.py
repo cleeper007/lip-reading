@@ -1,4 +1,5 @@
 from pathlib import Path
+import ranker
 import base64,functools,json,subprocess,shutil,threading
 import numpy as np
 import cv2 as cv
@@ -62,12 +63,11 @@ def analyze(path,start=0.,duration=10.,*,diagnostics=False):
         motion=[round(float(change[j:j+5].mean()),2) for j in range(0,n-1,5)]
         session,tokens=model()
         pred=session.run(['log_probs'],{'video':((x/255-.421)/.165)[None,None]})[0].reshape(n,-1)
-        pieces=[]; prev=-1
-        for i,k in enumerate(pred.argmax(1)):
-            if k!=prev and k not in (0,len(tokens)-1):
-                pieces.append(dict(second=round(start+i/25,2),piece=tokens[int(k)].replace('▁',' ')))
-            prev=k
-        result=dict(hypothesis=''.join(p['piece'] for p in pieces).strip() if np.mean(change)>1 else '',start=start,seconds=n/25,face_coverage=round(len(good)/n,3),motion_per_200ms=motion,emissions=pieces if np.mean(change)>1 else [],warning='Unverified visual guess. Motion includes lighting and camera changes. Emission times are approximate. No audio or truth assessment.')
+        decoded=decode(pred,tokens,start) if np.mean(change)>1 else dict(
+            hypothesis='',visual_only='',decoder='motion_gate',emissions=[])
+        result=dict(**decoded,start=start,seconds=n/25,
+                    face_coverage=round(len(good)/n,3),motion_per_200ms=motion,
+                    warning='Unverified visual estimate. Language ranking can favor common phrases. Motion includes lighting and camera changes. Times are approximate.')
 
         if diagnostics:
             # Tile the exact aligned inputs for playback without sending the full source back.
@@ -81,3 +81,24 @@ def analyze(path,start=0.,duration=10.,*,diagnostics=False):
                 sheet=base64.b64encode(encoded).decode('ascii'),
                 change=[0]+np.round(change,3).tolist())
         return result
+
+
+def decode(pred,tokens,start=0.):
+    greedy=[]
+    prev=-1
+    for i,k in enumerate(pred.argmax(1)):
+        if k!=prev and k not in (0,len(tokens)-1):
+            greedy.append((i,int(k)))
+        prev=k
+
+    def phrase(path):
+        return ''.join(tokens[k] for _,k in path).replace('▁',' ').strip()
+
+    ranked=None
+    if greedy and all((ROOT/f).is_file() for f in ('tokenizer.json','decoder_model_quantized.onnx')):
+        ranked=ranker.rerank(pred,tokens)
+    path=ranked or greedy
+    return dict(hypothesis=phrase(path),visual_only=phrase(greedy),
+                decoder='ctc_distilgpt2' if ranked else 'greedy',
+                emissions=[dict(second=round(start+i/25,2),piece=tokens[k].replace('▁',' '))
+                           for i,k in path])

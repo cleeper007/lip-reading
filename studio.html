@@ -76,6 +76,7 @@ footer{padding:14px 0;letter-spacing:0}
 </div>
 <div id="notice" role="alert" hidden></div>
 <footer><span>Local only · Audio ignored · Noncommercial research</span><span>Visual estimates can be wrong. Face tracking measures visibility, not accuracy.</span></footer>
+<div id="compare" hidden style="padding:14px 16px;background:#111f2a;border-left:3px solid #ffbc72;margin:0 0 14px;overflow-wrap:anywhere"><small>ORIGINAL VISUAL READING</small><div id="original"></div><small>The local language model preferred a different reading. Check both against the video.</small></div>
 <output id="words" aria-live="polite" style="display:block;color:#b7cedb"></output>
 <script>
 const $=s=>document.querySelector(s), v=$('video'), canvas=$('canvas'), c=canvas.getContext('2d')
@@ -236,7 +237,7 @@ function draw(now=0){
  label('FACE COVERAGE',938,386);label(display?(report.face_coverage*100).toFixed(1)+'%':'—',1083,386,white,19)
  label('FRAMES',1190,386);label(display?display.change.length+' @ 25 FPS':'—',1280,386,white,16)
  rect(938,410,470,1,'#253b4a')
- label('03   /   VISUAL SPEECH',938,451,cyan);label('UNVERIFIED',1310,451,amber,15)
+ label(report?.decoder==='ctc_distilgpt2'?'03   /   LANGUAGE RANKED':'03   /   VISUAL SPEECH',938,451,cyan);label('UNVERIFIED',1310,451,amber,15)
  if(display)transcript(t)
  else label(busy?'Decoding visual speech…':'Run analysis to estimate speech',938,510,dim,23,sans)
  timeline(t)
@@ -271,7 +272,7 @@ function controls(){
  refresh()
 }
 function clear(){
- v.pause();report=sheet=display=null;lastFrame=-1;$('#words').textContent='';notice();controls()
+ v.pause();report=sheet=display=null;lastFrame=-1;$('#words').textContent='';$('#compare').hidden=true;notice();controls()
 }
 function select(file){
  if(!file||busy||recording)return
@@ -330,6 +331,8 @@ $('#run').onclick=async()=>{
   const img=new Image();img.src='data:image/png;base64,'+data.display.sheet
   await img.decode()
   display=data.display;delete data.display;sheet=img;report=data
+  $('#compare').hidden=!data.visual_only||data.visual_only===data.hypothesis
+  $('#original').textContent=data.visual_only||''
   $('#words').textContent=data.hypothesis?'Unverified estimate · '+data.hypothesis:'No clear words detected.'
   if(v.readyState){v.currentTime=report.start;toggle();$('#run').blur()}
   else notice('Browser preview unavailable. Convert the video to H.264 MP4 to enable replay.')

@@ -12,3 +12,5 @@ Shared/
 mcp.json
 codex.toml
 LipScope.app/Contents/MacOS/
+tokenizer.json
+*.parquet

@@ -4,7 +4,7 @@ LipScope estimates English speech from silent video and plots mouth-region movem
 
 ## Install from GitHub
 
-On Apple silicon macOS with Xcode command line tools, Homebrew Python 3.14 and FFmpeg, run the following from the cloned repository. Setup installs packages in .venv, downloads about 204 MB of model files with SHA-256 verification, builds the launcher, and generates local configuration examples. Review the model terms below before downloading.
+On Apple silicon macOS with Xcode command line tools, Homebrew Python 3.14 and FFmpeg, run the following from the cloned repository. Setup installs packages in .venv, downloads about 290 MB of model files with SHA-256 verification, builds the launcher, and generates local configuration examples. Review the model terms below before downloading.
 
 ```sh
 bash setup.sh
@@ -27,7 +27,7 @@ The model guesses English from visible movement alone. It may invent entire phra
 
 ## Connect an assistant
 
-The MCP server runs separately from the studio. No assistant configuration was changed.
+The MCP server runs separately from the studio. The setup script leaves assistant settings unchanged.
 
 1. For a client using the Claude Desktop JSON format, merge the lipscope entry from **mcp.json** into its mcpServers object. For Codex, add the section in **codex.toml** to your user config.toml. Preserve existing entries. Both examples point to this installation. Update absolute paths if you move it.
 2. Restart the client or reload MCP servers. The client must support local stdio MCP and have permission to run the bundled environment and access this folder. A cloud-only client cannot directly launch this server.
@@ -40,3 +40,29 @@ Studio selections are processed through a temporary file and are not added to Sh
 For noncommercial research only. Uses [Auto-AVSR](https://github.com/mpc001/auto_avsr) by Ma et al., ICASSP 2023, via [eschmechel's quantized visual-only model and vocabulary](https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx). The model inherits LRS3 research restrictions. Uses [OpenCV YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) under the included license. YuNet alignment differs from the published MediaPipe pipeline. Published accuracy numbers do not apply.
 
 This installation uses Homebrew Python 3.14 and FFmpeg on this Mac. If the Python installation changes, recreate .venv with python3 -m venv .venv and run .venv/bin/python -m pip install -r requirements.txt from this directory. The native launcher can be rebuilt with clang launcher.c -o LipScope.app/Contents/MacOS/LipScope.
+
+## Comparing readings
+
+The decoder tracks up to 20 possible token sequences from Auto-AVSR and scores the resulting English phrases with a local [DistilGPT2 ONNX model](https://huggingface.co/Xenova/distilgpt2). It can only select a sequence proposed by the visual model. The scoring rule adds 0.4 times the sum of the language log likelihood and four points per language token to the visual log score. This adjustment reduces the preference for short phrases. No audio, prompts, API keys or network inference are used.
+
+The studio shows the original reading when it differs. JSON and MCP expose the selected text in `hypothesis`, the old result in `visual_only` and the processing mode in `decoder`. If the language files are missing, the app falls back to the original greedy decoder. Names and unusual wording can be especially vulnerable to substitution. Verify any consequential statement independently.
+
+### Decoder benchmark
+
+We used the first 100 clips for development and rows 100–399 (zero-based) for evaluation from the first [LRS3 test shard](https://huggingface.co/datasets/mattymchen/lrs3-test). These are 300 separate clips with 2,253 reference words. The split is by row, so it does not ensure speaker separation. The dataset is distributed under the split name train. No weights were trained here.
+
+| Metric | Original | Language ranked |
+| --- | ---: | ---: |
+| Word edits | 774 | 708 |
+| Word error rate | 34.35% | 31.42% |
+| Exact transcripts | 55/300 | 81/300 |
+
+Errors fell on 88 clips, stayed equal on 179 and rose on 33. Word error rate counts substitutions, insertions and deletions divided by reference words. The benchmark feeds centered 88 × 88 patches from existing 96 × 96 mouth crops to the model, skipping video decoding, tracking and the motion gate. Results do not estimate accuracy on arbitrary camera footage.
+
+To reproduce after setup, run these optional commands from the repository. The benchmark reads the video and label columns only. The research shard is about 347 MB.
+
+```sh
+.venv/bin/python -m pip install pyarrow==26.0.1 rapidfuzz==4.0.1
+curl -fLsS https://huggingface.co/datasets/mattymchen/lrs3-test/resolve/main/data/train-00000-of-00002-6d235766a16b101a.parquet -o test.parquet
+.venv/bin/python benchmark.py test.parquet
+```
